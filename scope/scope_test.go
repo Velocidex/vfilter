@@ -13,6 +13,7 @@ import (
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/functions"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 	"www.velocidex.com/golang/vfilter/utils/dict"
 )
 
@@ -114,7 +115,8 @@ func (self *DestructorPlugin) Call(
 
 func (self DestructorPlugin) Info(scope types.Scope, type_map *types.TypeMap) *types.PluginInfo {
 	return &types.PluginInfo{
-		Name: "destructor",
+		Name:     "destructor",
+		Metadata: utils.Metadata(),
 	}
 }
 

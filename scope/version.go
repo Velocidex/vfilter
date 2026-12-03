@@ -6,6 +6,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 // A helper function to build a dict within the query.
@@ -17,9 +18,10 @@ type _GetVersion struct {
 
 func (self _GetVersion) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "version",
-		Doc:     "Gets the version of a VQL plugin or function.",
-		ArgType: type_map.AddType(scope, &_GetVersion{}),
+		Name:     "version",
+		Doc:      "Gets the version of a VQL plugin or function.",
+		ArgType:  type_map.AddType(scope, &_GetVersion{}),
+		Metadata: utils.Metadata(),
 	}
 }
 

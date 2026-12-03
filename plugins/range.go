@@ -6,6 +6,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type RangePluginArgs struct {
@@ -51,8 +52,9 @@ func (self RangePlugin) Call(
 
 func (self RangePlugin) Info(scope types.Scope, type_map *types.TypeMap) *types.PluginInfo {
 	return &types.PluginInfo{
-		Name:    "range",
-		Doc:     "Iterate over range.",
-		ArgType: type_map.AddType(scope, &RangePluginArgs{}),
+		Name:     "range",
+		Doc:      "Iterate over range.",
+		ArgType:  type_map.AddType(scope, &RangePluginArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }

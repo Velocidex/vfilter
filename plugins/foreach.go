@@ -7,6 +7,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type _ForeachPluginImplArgs struct {
@@ -104,10 +105,10 @@ func (self _ForeachPluginImpl) Name() string {
 
 func (self _ForeachPluginImpl) Info(scope types.Scope, type_map *types.TypeMap) *types.PluginInfo {
 	return &types.PluginInfo{
-		Name: "foreach",
-		Doc:  "Executes 'query' once for each row in the 'row' query.",
-
-		ArgType: type_map.AddType(scope, &_ForeachPluginImplArgs{}),
+		Name:     "foreach",
+		Doc:      "Executes 'query' once for each row in the 'row' query.",
+		Metadata: utils.Metadata(),
+		ArgType:  type_map.AddType(scope, &_ForeachPluginImplArgs{}),
 	}
 }
 
