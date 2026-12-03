@@ -6,6 +6,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type _IfFunctionArgs struct {
@@ -18,9 +19,10 @@ type _IfFunction struct{}
 
 func (self _IfFunction) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "if",
-		Doc:     "If condition is true, return the 'then' value otherwise the 'else' value.",
-		ArgType: type_map.AddType(scope, _IfFunctionArgs{}),
+		Name:     "if",
+		Doc:      "If condition is true, return the 'then' value otherwise the 'else' value.",
+		ArgType:  type_map.AddType(scope, _IfFunctionArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }
 

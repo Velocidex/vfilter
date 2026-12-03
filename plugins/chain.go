@@ -6,6 +6,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type _ChainPlugin struct{}
@@ -15,6 +16,7 @@ func (self _ChainPlugin) Info(scope types.Scope, type_map *types.TypeMap) *types
 		Name: "chain",
 		Doc: "Chain the output of several queries into the same table." +
 			"This plugin takes any args and chains them.",
+		Metadata: utils.Metadata(),
 	}
 }
 

@@ -16,6 +16,7 @@ import (
 	"golang.org/x/text/transform"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 	"www.velocidex.com/golang/vfilter/utils/dict"
 )
 
@@ -43,9 +44,10 @@ type _Timestamp struct{}
 
 func (self _Timestamp) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "timestamp",
-		Doc:     "Convert seconds from epoch into a string.",
-		ArgType: type_map.AddType(scope, _TimestampArg{}),
+		Name:     "timestamp",
+		Doc:      "Convert seconds from epoch into a string.",
+		ArgType:  type_map.AddType(scope, _TimestampArg{}),
+		Metadata: utils.Metadata(),
 	}
 }
 
@@ -81,9 +83,10 @@ type _SplitFunction struct{}
 
 func (self _SplitFunction) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "split",
-		Doc:     "Splits a string into an array based on a regexp or string separator.",
-		ArgType: type_map.AddType(scope, _SplitFunctionArgs{}),
+		Name:     "split",
+		Doc:      "Splits a string into an array based on a regexp or string separator.",
+		ArgType:  type_map.AddType(scope, _SplitFunctionArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }
 
@@ -119,9 +122,10 @@ type _GetFunction struct{}
 
 func (self _GetFunction) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "get",
-		Doc:     "Gets the member field from item.",
-		ArgType: type_map.AddType(scope, _GetFunctionArgs{}),
+		Name:     "get",
+		Doc:      "Gets the member field from item.",
+		ArgType:  type_map.AddType(scope, _GetFunctionArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }
 
@@ -173,9 +177,10 @@ type _EncodeFunction struct{}
 
 func (self _EncodeFunction) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "encode",
-		Doc:     "Encodes a string as a different type. Currently supported types include 'hex', 'base64'.",
-		ArgType: type_map.AddType(scope, _EncodeFunctionArgs{}),
+		Name:     "encode",
+		Doc:      "Encodes a string as a different type. Currently supported types include 'hex', 'base64'.",
+		ArgType:  type_map.AddType(scope, _EncodeFunctionArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }
 
@@ -267,9 +272,10 @@ func (self LenFunction) Call(ctx context.Context,
 
 func (self LenFunction) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "len",
-		Doc:     "Returns the length of an object.",
-		ArgType: type_map.AddType(scope, &LenFunctionArgs{}),
+		Name:     "len",
+		Doc:      "Returns the length of an object.",
+		ArgType:  type_map.AddType(scope, &LenFunctionArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }
 

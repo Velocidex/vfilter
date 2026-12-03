@@ -5,6 +5,7 @@ import (
 
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 func GetBuiltinPlugins() []types.PluginGeneratorInterface {
@@ -15,6 +16,7 @@ func GetBuiltinPlugins() []types.PluginGeneratorInterface {
 		_ForeachPluginImpl{},
 		RangePlugin{},
 		&GenericListPlugin{
+			Metadata:   utils.Metadata(),
 			PluginName: "scope",
 			Function: func(ctx context.Context,
 				scope types.Scope, args *ordereddict.Dict) []types.Row {

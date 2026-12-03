@@ -49,6 +49,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 var (
@@ -100,6 +101,7 @@ func (self _CountFunction) Info(scope types.Scope, type_map *types.TypeMap) *typ
 		Name:        "count",
 		Doc:         "Counts the items.",
 		ArgType:     type_map.AddType(scope, _CountFunctionArgs{}),
+		Metadata:    utils.Metadata(),
 		IsAggregate: true,
 	}
 }
@@ -161,6 +163,7 @@ func (self _SumFunction) Info(scope types.Scope, type_map *types.TypeMap) *types
 		Name:        "sum",
 		Doc:         "Sums the items.",
 		ArgType:     type_map.AddType(scope, _SumFunctionArgs{}),
+		Metadata:    utils.Metadata(),
 		IsAggregate: true,
 	}
 }
@@ -214,6 +217,7 @@ func (self _MinFunction) Info(scope types.Scope, type_map *types.TypeMap) *types
 		Name:        "min",
 		Doc:         "Finds the smallest item in the aggregate.",
 		ArgType:     type_map.AddType(scope, _MinFunctionArgs{}),
+		Metadata:    utils.Metadata(),
 		IsAggregate: true,
 	}
 }
@@ -258,6 +262,7 @@ func (self _MaxFunction) Info(scope types.Scope, type_map *types.TypeMap) *types
 		Name:        "max",
 		Doc:         "Finds the largest item in the aggregate.",
 		ArgType:     type_map.AddType(scope, _MinFunctionArgs{}),
+		Metadata:    utils.Metadata(),
 		IsAggregate: true,
 	}
 }
@@ -305,6 +310,7 @@ func (self _EnumerateFunction) Info(scope types.Scope, type_map *types.TypeMap) 
 		Name:        "enumerate",
 		Doc:         "Collect all the items in each group by bin.",
 		ArgType:     type_map.AddType(scope, _EnumeateFunctionArgs{}),
+		Metadata:    utils.Metadata(),
 		IsAggregate: true,
 	}
 }

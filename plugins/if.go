@@ -6,6 +6,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type _IfPluginArg struct {
@@ -42,9 +43,9 @@ func (self _IfPlugin) Call(
 
 func (self _IfPlugin) Info(scope types.Scope, type_map *types.TypeMap) *types.PluginInfo {
 	return &types.PluginInfo{
-		Name: "if",
-		Doc:  "Conditional execution of query",
-
-		ArgType: type_map.AddType(scope, &_IfPluginArg{}),
+		Name:     "if",
+		Doc:      "Conditional execution of query",
+		ArgType:  type_map.AddType(scope, &_IfPluginArg{}),
+		Metadata: utils.Metadata(),
 	}
 }

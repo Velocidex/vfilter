@@ -8,6 +8,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type FormatArgs struct {
@@ -47,8 +48,9 @@ func (self FormatFunction) Call(ctx context.Context,
 
 func (self FormatFunction) Info(scope types.Scope, type_map *types.TypeMap) *types.FunctionInfo {
 	return &types.FunctionInfo{
-		Name:    "format",
-		Doc:     "Format one or more items according to a format string.",
-		ArgType: type_map.AddType(scope, &FormatArgs{}),
+		Name:     "format",
+		Doc:      "Format one or more items according to a format string.",
+		ArgType:  type_map.AddType(scope, &FormatArgs{}),
+		Metadata: utils.Metadata(),
 	}
 }

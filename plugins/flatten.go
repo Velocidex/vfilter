@@ -6,6 +6,7 @@ import (
 	"github.com/Velocidex/ordereddict"
 	"www.velocidex.com/golang/vfilter/arg_parser"
 	"www.velocidex.com/golang/vfilter/types"
+	"www.velocidex.com/golang/vfilter/utils"
 )
 
 type _FlattenPluginImplArgs struct {
@@ -120,7 +121,7 @@ func (self _FlattenPluginImpl) Info(scope types.Scope, type_map *types.TypeMap) 
 		Name: "flatten",
 		Doc: "Flatten the columns in query. If any column repeats " +
 			"then we repeat the entire row once for each item.",
-
-		ArgType: type_map.AddType(scope, &_FlattenPluginImplArgs{}),
+		Metadata: utils.Metadata(),
+		ArgType:  type_map.AddType(scope, &_FlattenPluginImplArgs{}),
 	}
 }
