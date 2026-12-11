@@ -2,9 +2,12 @@ package types
 
 import (
 	"context"
-	"log"
 	"runtime"
 )
+
+type Logger interface {
+	Printf(scope Scope, fmt string, args ...interface{})
+}
 
 // A ScopeMaterializer handles VQL Let Materialize operators (<=). The
 // returned object will be added to the scope and can be accessed in
@@ -89,9 +92,9 @@ type Scope interface {
 	AppendPlugins(plugins ...PluginGeneratorInterface) Scope
 
 	// Logging and performance monitoring.
-	SetLogger(logger *log.Logger)
-	SetTracer(logger *log.Logger)
-	GetLogger() *log.Logger
+	SetLogger(logger Logger)
+	SetTracer(logger Logger)
+	GetLogger() Logger
 	GetStats() *Stats
 
 	// Log levels
