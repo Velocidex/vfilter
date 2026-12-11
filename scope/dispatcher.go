@@ -2,7 +2,6 @@ package scope
 
 import (
 	"fmt"
-	"log"
 	"sort"
 	"strings"
 	"sync"
@@ -46,11 +45,11 @@ type protocolDispatcher struct {
 	Materializer types.ScopeMaterializer
 	explainer    types.Explainer
 
-	Logger *log.Logger
+	Logger types.Logger
 
 	// Very verbose debugging goes here - not generally useful
 	// unless users try to debug VQL expressions.
-	Tracer *log.Logger
+	Tracer types.Logger
 
 	context sync.Map
 }
@@ -111,7 +110,7 @@ func (self *protocolDispatcher) GetContext(name string) (types.Any, bool) {
 	return value, true
 }
 
-func (self *protocolDispatcher) GetLogger() *log.Logger {
+func (self *protocolDispatcher) GetLogger() types.Logger {
 	self.Lock()
 	defer self.Unlock()
 
@@ -251,21 +250,21 @@ func (self *protocolDispatcher) Info(scope *Scope,
 	return nil, false
 }
 
-func (self *protocolDispatcher) Log(format string, a ...interface{}) {
+func (self *protocolDispatcher) Log(
+	scope types.Scope, format string, a ...interface{}) {
 	self.Lock()
 	logger := self.Logger
 	self.Unlock()
 
 	if logger != nil {
-		msg := fmt.Sprintf(format, a...)
-		logger.Print(msg)
+		logger.Printf(scope, format, a...)
 	}
 }
 
-func (self *protocolDispatcher) Trace(format string, a ...interface{}) {
+func (self *protocolDispatcher) Trace(
+	scope types.Scope, format string, a ...interface{}) {
 	if self.Tracer != nil {
-		msg := fmt.Sprintf(format, a...)
-		self.Tracer.Print(msg)
+		self.Tracer.Printf(scope, format, a...)
 	}
 }
 

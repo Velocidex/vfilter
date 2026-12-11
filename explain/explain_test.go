@@ -3,7 +3,6 @@ package explain
 import (
 	"context"
 	"fmt"
-	"log"
 	"testing"
 
 	"github.com/Velocidex/ordereddict"
@@ -17,9 +16,10 @@ type CapturingLogger struct {
 	rows []string
 }
 
-func (self *CapturingLogger) Write(b []byte) (int, error) {
-	self.rows = append(self.rows, string(b))
-	return len(b), nil
+func (self *CapturingLogger) Printf(scope types.Scope,
+	format string, args ...interface{}) {
+	msg := fmt.Sprintf(format, args...)
+	self.rows = append(self.rows, msg)
 }
 
 var explainTests = []struct{ name, vql string }{
@@ -33,9 +33,8 @@ var explainTests = []struct{ name, vql string }{
 
 func makeTestScope(logger *CapturingLogger) types.Scope {
 	result := vfilter.NewScope()
+	result.SetLogger(logger)
 	result.SetExplainer(NewLoggingExplainer(result))
-	result.SetLogger(
-		log.New(logger, "", 0))
 	return result
 }
 

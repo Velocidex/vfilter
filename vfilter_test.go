@@ -3,7 +3,6 @@ package vfilter
 import (
 	"context"
 	"fmt"
-	"log"
 	"os"
 	"sync"
 	"testing"
@@ -1469,7 +1468,7 @@ func makeTestScope() types.Scope {
 						&ObjectWithMethods{Value1: 2},
 					}
 				}})
-	result.SetLogger(log.New(os.Stdout, "Log: ", log.Ldate|log.Ltime|log.Lshortfile))
+	result.SetLogger(&types.WriteLogger{Writer: os.Stdout, Prefix: "Log: "})
 	return result
 }
 

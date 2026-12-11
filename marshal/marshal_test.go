@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
 	"os"
 	"testing"
 
@@ -125,6 +124,6 @@ func makeTestScope() types.Scope {
 		Set("const_foo", 1)
 
 	result := vfilter.NewScope().AppendVars(env)
-	result.SetLogger(log.New(os.Stdout, "Log: ", log.Ldate|log.Ltime|log.Lshortfile))
+	result.SetLogger(&types.WriteLogger{Writer: os.Stdout, Prefix: "Log: "})
 	return result
 }

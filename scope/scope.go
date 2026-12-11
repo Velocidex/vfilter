@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"runtime"
 	"runtime/debug"
 	"strings"
@@ -112,7 +111,7 @@ type Scope struct {
 	id uint64
 }
 
-func (self *Scope) SetLogger(logger *log.Logger) {
+func (self *Scope) SetLogger(logger types.Logger) {
 	self.dispatcher.Logger = logger
 }
 
@@ -142,11 +141,11 @@ func (self *Scope) GetAggregatorCtx() types.AggregatorCtx {
 	return self.ag_context
 }
 
-func (self *Scope) SetTracer(logger *log.Logger) {
+func (self *Scope) SetTracer(logger types.Logger) {
 	self.dispatcher.Tracer = logger
 }
 
-func (self *Scope) GetLogger() *log.Logger {
+func (self *Scope) GetLogger() types.Logger {
 	return self.dispatcher.GetLogger()
 }
 
@@ -430,23 +429,23 @@ func (self *Scope) Info(type_map *types.TypeMap, name string) (*types.PluginInfo
 }
 
 func (self *Scope) Log(format string, a ...interface{}) {
-	self.dispatcher.Log(format, a...)
+	self.dispatcher.Log(self, format, a...)
 }
 
 func (self *Scope) Error(format string, a ...interface{}) {
-	self.dispatcher.Log("ERROR:"+format, a...)
+	self.dispatcher.Log(self, "ERROR:"+format, a...)
 }
 
 func (self *Scope) Debug(format string, a ...interface{}) {
-	self.dispatcher.Log("DEBUG:"+format, a...)
+	self.dispatcher.Log(self, "DEBUG:"+format, a...)
 }
 
 func (self *Scope) Warn(format string, a ...interface{}) {
-	self.dispatcher.Log("WARN:"+format, a...)
+	self.dispatcher.Log(self, "WARN:"+format, a...)
 }
 
 func (self *Scope) Trace(format string, a ...interface{}) {
-	self.dispatcher.Trace("TRACE:"+format, a...)
+	self.dispatcher.Trace(self, "TRACE:"+format, a...)
 }
 
 func (self *Scope) Sort(
