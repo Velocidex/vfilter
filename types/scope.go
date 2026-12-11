@@ -5,10 +5,6 @@ import (
 	"runtime"
 )
 
-type Logger interface {
-	Printf(scope Scope, fmt string, args ...interface{})
-}
-
 // A ScopeMaterializer handles VQL Let Materialize operators (<=). The
 // returned object will be added to the scope and can be accessed in
 // subsequent queries. This allows users of vfilter the ability to

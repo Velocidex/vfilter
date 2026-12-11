@@ -2,13 +2,14 @@ package vfilter
 
 import (
 	"context"
+	"fmt"
 	"io"
-	"log"
 	"os"
 	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"www.velocidex.com/golang/vfilter/types"
 	"www.velocidex.com/golang/vfilter/utils"
 )
 
@@ -17,9 +18,11 @@ type logWriter struct {
 	logs []string
 }
 
-func (self *logWriter) Write(b []byte) (int, error) {
-	self.logs = append(self.logs, string(b))
-	return self.Writer.Write(b)
+func (self *logWriter) Printf(scope types.Scope,
+	format string, args ...interface{}) {
+	msg := fmt.Sprintf(format, args...)
+	self.logs = append(self.logs, msg)
+	_, _ = self.Writer.Write([]byte(msg))
 }
 
 func (self *logWriter) Contains(t *testing.T, member string) {
@@ -43,7 +46,7 @@ func (self *logWriter) NotContains(t *testing.T, member string) {
 func TestLogging(t *testing.T) {
 	scope := makeTestScope()
 	logger := &logWriter{Writer: os.Stdout}
-	scope.SetLogger(log.New(logger, "Log: ", log.Ldate|log.Ltime|log.Lshortfile))
+	scope.SetLogger(logger)
 
 	vql, err := Parse("SELECT X, X.Foo, Y, Y.Foo FROM foreach(row=[dict(X=1),])")
 	assert.NoError(t, err)

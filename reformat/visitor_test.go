@@ -2,7 +2,6 @@ package reformat
 
 import (
 	"fmt"
-	"log"
 	"os"
 	"testing"
 
@@ -106,7 +105,7 @@ LET this_is_a_long_name = SELECT *, upload_directory(accessor="collector", file=
 func makeTestScope() types.Scope {
 	env := ordereddict.NewDict()
 	result := vfilter.NewScope().AppendVars(env)
-	result.SetLogger(log.New(os.Stdout, "Log: ", log.Ldate|log.Ltime|log.Lshortfile))
+	result.SetLogger(&types.WriteLogger{Writer: os.Stdout, Prefix: "Log: "})
 	return result
 }
 

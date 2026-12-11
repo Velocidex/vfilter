@@ -3,7 +3,6 @@ package arg_parser_test
 import (
 	"context"
 	"fmt"
-	"log"
 	"os"
 	"testing"
 
@@ -229,7 +228,7 @@ func (self argFunc) Info(scope types.Scope, type_map *types.TypeMap) *types.Func
 
 func makeTestScope() types.Scope {
 	result := scope.NewScope().AppendFunctions(&argFunc{})
-	result.SetLogger(log.New(os.Stdout, "Log: ", log.Ldate|log.Ltime|log.Lshortfile))
+	result.SetLogger(&types.WriteLogger{Writer: os.Stdout, Prefix: "Log: "})
 	return result
 }
 
