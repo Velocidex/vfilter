@@ -2,7 +2,6 @@ package types
 
 import (
 	"context"
-	"log"
 	"runtime"
 )
 
@@ -89,9 +88,9 @@ type Scope interface {
 	AppendPlugins(plugins ...PluginGeneratorInterface) Scope
 
 	// Logging and performance monitoring.
-	SetLogger(logger *log.Logger)
-	SetTracer(logger *log.Logger)
-	GetLogger() *log.Logger
+	SetLogger(logger Logger)
+	SetTracer(logger Logger)
+	GetLogger() Logger
 	GetStats() *Stats
 
 	// Log levels
