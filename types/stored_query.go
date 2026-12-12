@@ -23,8 +23,10 @@ func Materialize(ctx context.Context, scope Scope, stored_query StoredQuery) []R
 		result = append(result, item)
 
 		if !warned && len(result) > 10000 {
-			scope.Log("WARN:During Materialize of StoredQuery %s: Expand larger than 10,000 rows!",
-				ToString(ctx, scope, stored_query))
+			// Stringifying a StoredQuery materializes it again, recursively
+			// reaching this warning for queries with more than 10,000 rows.
+			scope.Log("WARN:During Materialize of StoredQuery %T: Expand larger than 10,000 rows!",
+				stored_query)
 			warned = true
 		}
 	}
