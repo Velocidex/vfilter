@@ -59,17 +59,17 @@ func (self _StoredQueryBool) Bool(ctx context.Context, scope types.Scope, a type
 	if ok {
 		new_scope := scope.Copy()
 		defer new_scope.Close()
+		query_ctx, cancel := context.WithCancel(ctx)
+		defer cancel()
 
-		from_chan := stored_query.Eval(ctx, new_scope)
-		for {
-			// As soon as a single result is returned we
-			// can cancel the query.
-			_, ok := <-from_chan
-			if !ok {
-				break
-			}
-
-			return true
+		from_chan := stored_query.Eval(query_ctx, new_scope)
+		// Only the first row is needed; cancel the producer before closing
+		// the child scope, even if it still has more rows to send.
+		select {
+		case <-ctx.Done():
+			return false
+		case _, ok := <-from_chan:
+			return ok
 		}
 	}
 
