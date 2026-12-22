@@ -462,8 +462,6 @@ func (self *Scope) Group(
 // Adding a destructor to the current scope will call it when any
 // parent scopes are closed.
 func (self *Scope) AddDestructor(fn func()) error {
-	self.Lock()
-	defer self.Unlock()
 
 	// Scope is already destroyed - call the destructor now.
 	if self.destructors.IsDestroyed() {
