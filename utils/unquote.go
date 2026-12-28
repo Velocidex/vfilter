@@ -10,15 +10,20 @@ import (
 func Unquote(s string) string {
 	// If we start with ''' this is a literal string - do not
 	// interfere at all.
-	if strings.HasPrefix(s, "'''") {
-		if strings.HasSuffix(s, "'''") {
-			return s[3 : len(s)-3]
+	if len(s) == 0 {
+		return s
+	}
+
+	if strings.HasPrefix(s, "'''") && strings.HasSuffix(s, "'''") {
+		if len(s) < 6 {
+			return s
 		}
+		return s[3 : len(s)-3]
 	}
 
 	// This should not happen but in case it does do not interfere at all.
 	quote := s[0]
-	if quote != '"' && quote != '\'' {
+	if len(s) < 2 || (quote != '"' && quote != '\'') {
 		return s
 	}
 
@@ -63,7 +68,7 @@ outer:
 				// ignore it and copy the output
 				// verbatim.
 				if err != nil {
-					out[j] = in[j]
+					out[j] = in[i]
 					i++
 					j++
 				} else {
@@ -113,7 +118,7 @@ func Unquote_ident(s string) string {
 	}
 
 	quote := s[0]
-	if quote != '`' {
+	if len(s) < 2 || quote != '`' {
 		return s
 	}
 
